@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import DemarchesPage from '@features/demarches';
+
 export default function Page() {
-	return <ComingSoon title="Mes démarches" section="Démarches" sectionHref="/demarches" />;
+	return <DemarchesPage />;
 }

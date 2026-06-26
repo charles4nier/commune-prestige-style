@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import CommercesPage from '@features/commerces';
+
 export default function Page() {
-	return <ComingSoon title="Services & artisans" section="Vivre à Saint-Hilaire" sectionHref="/commerces" />;
+	return <CommercesPage />;
 }

@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import ElusPage from '@features/elus';
+
 export default function Page() {
-	return <ComingSoon title="Conseil municipal" section="Votre mairie" sectionHref="/mairie/conseil-municipal" />;
+	return <ElusPage />;
 }

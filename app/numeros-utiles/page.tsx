@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import NumerosUtilesPage from '@features/numeros-utiles';
+
 export default function Page() {
-	return <ComingSoon title="Numéros utiles" section="Services" sectionHref="/numeros-utiles" />;
+	return <NumerosUtilesPage />;
 }

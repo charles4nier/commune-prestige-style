@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import DocumentsPage from '@features/documents';
+
 export default function Page() {
-	return <ComingSoon title="Comptes-rendus" section="Votre mairie" sectionHref="/mairie/comptes-rendus" />;
+	return <DocumentsPage />;
 }

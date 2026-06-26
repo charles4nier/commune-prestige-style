@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import LocationSallePage from '@features/location-salle';
+
 export default function Page() {
-	return <ComingSoon title="Location de salles" section="Services" sectionHref="/location-salle" />;
+	return <LocationSallePage />;
 }

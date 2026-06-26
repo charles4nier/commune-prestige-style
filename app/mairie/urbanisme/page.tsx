@@ -1,4 +1,14 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import { Hammer } from 'lucide-react';
+import PageHeader from '@shared/components/PageHeader';
+
 export default function Page() {
-	return <ComingSoon title="Urbanisme" section="Votre mairie" sectionHref="/mairie/urbanisme" />;
+	return (
+		<PageHeader
+			breadcrumb="Urbanisme"
+			eyebrowIcon={Hammer}
+			eyebrow="Votre mairie"
+			title="Urbanisme"
+			subtitle={<>Plan Local d'Urbanisme, permis de construire<br />et déclarations préalables de travaux.</>}
+		/>
+	);
 }

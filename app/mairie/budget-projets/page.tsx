@@ -1,4 +1,14 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import { BarChart3 } from 'lucide-react';
+import PageHeader from '@shared/components/PageHeader';
+
 export default function Page() {
-	return <ComingSoon title="Budget & projets" section="Votre mairie" sectionHref="/mairie/budget-projets" />;
+	return (
+		<PageHeader
+			breadcrumb="Budget & projets"
+			eyebrowIcon={BarChart3}
+			eyebrow="Votre mairie"
+			title="Budget & projets"
+			subtitle="Transparence financière et projets d'investissement de la commune."
+		/>
+	);
 }

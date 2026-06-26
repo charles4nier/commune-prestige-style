@@ -1,4 +1,5 @@
-import ComingSoon from '@shared/components/ComingSoon';
+import ActualitesPage from '@features/actualites';
+
 export default function Page() {
-	return <ComingSoon title="Actualités" section="Votre mairie" sectionHref="/mairie/actualites" />;
+	return <ActualitesPage />;
 }

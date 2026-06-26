@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { Menu, X, Search, Globe, ChevronDown, ChevronRight, ArrowRight } from 'lucide-react';
+import { X, Search, Globe, ChevronDown, ChevronRight, ArrowRight, Menu } from 'lucide-react';
 import { commune } from '@shared/config/commune';
+import { MegaMenu } from '@shared/components/MegaMenu';
 import './style.scss';
 
 const CLASS_NAME = 'header';
@@ -76,10 +77,12 @@ function MobileNavItem({ link, onClose }: { link: NavLink; onClose: () => void }
 
 	if (!link.children) {
 		return (
-			<Link href={link.href} className={`${CLASS_NAME}__mobile-link`} onClick={onClose}>
-				{link.label}
-				<ChevronRight size={16} />
-			</Link>
+			<div className={`${CLASS_NAME}__mobile-group`}>
+				<Link href={link.href} className={`${CLASS_NAME}__mobile-link`} onClick={onClose}>
+					{link.label}
+					<ChevronRight size={16} />
+				</Link>
+			</div>
 		);
 	}
 	return (
@@ -125,18 +128,9 @@ export default function Header() {
 			<header className={CLASS_NAME}>
 				<div className={`${CLASS_NAME}__inner container`}>
 
-					{/* Gauche : Menu + Search */}
+					{/* Gauche : MegaMenu + Search */}
 					<div className={`${CLASS_NAME}__left`}>
-						<button
-							className={`${CLASS_NAME}__menu-btn`}
-							onClick={() => setIsOpen(true)}
-							aria-label="Ouvrir le menu"
-						>
-							Menu
-							<span className={`${CLASS_NAME}__menu-icon`}>
-								<Menu size={16} />
-							</span>
-						</button>
+						<MegaMenu />
 						<button className={`${CLASS_NAME}__icon-btn`} aria-label="Rechercher">
 							<Search size={16} />
 						</button>
@@ -151,12 +145,19 @@ export default function Header() {
 						<span className={`${CLASS_NAME}__logo-sub`}>{commune.departement} · {commune.codePostal}</span>
 					</Link>
 
-					{/* Droite : CTA */}
+					{/* Droite : CTA + burger mobile */}
 					<div className={`${CLASS_NAME}__right`}>
 						<Link href="/location-salle" className={`${CLASS_NAME}__cta`}>
 							Location de salles
 							<ArrowRight size={16} />
 						</Link>
+						<button
+							className={`${CLASS_NAME}__burger`}
+							onClick={() => setIsOpen(true)}
+							aria-label="Ouvrir le menu"
+						>
+							<Menu size={22} />
+						</button>
 					</div>
 				</div>
 			</header>
@@ -185,6 +186,7 @@ export default function Header() {
 						<div className={`${CLASS_NAME}__drawer-footer`}>
 							<Link href="/location-salle" className={`${CLASS_NAME}__drawer-cta`} onClick={() => setIsOpen(false)}>
 								Location de salles
+								<ArrowRight size={16} />
 							</Link>
 						</div>
 					</nav>
