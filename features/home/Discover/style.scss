@@ -3,7 +3,6 @@
 	background: $primary;
 	color: $cream;
 	padding: $section-padding-y-desktop 0;
-	overflow: hidden;
 
 	@media (max-width: $breakpoint-sm) {
 		padding: $section-padding-y-mobile 0;
@@ -12,11 +11,12 @@
 	&__wave-top {
 		position: absolute;
 		inset-inline: 0;
-		top: 0;
-		color: $background; /* blanc = couleur des sections adjacentes */
+		top: -1px;
+		color: $background;
 		transform: rotate(180deg);
 		z-index: 1;
 		pointer-events: none;
+		line-height: 0;
 
 		svg { display: block; }
 	}
@@ -24,10 +24,11 @@
 	&__wave-bottom {
 		position: absolute;
 		inset-inline: 0;
-		bottom: -4px;
+		bottom: -2px;
 		color: $background;
 		z-index: 1;
 		pointer-events: none;
+		line-height: 0;
 
 		svg { display: block; }
 	}
